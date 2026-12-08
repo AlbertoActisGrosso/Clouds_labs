@@ -1,0 +1,27 @@
+{
+  "phase": "4",
+  "chat_url": "https://chat-ifow2lpyfa-uc.a.run.app",
+  "ui_url": "https://storage.googleapis.com/myproject1-511508-eurecomgpt/index.html",
+  "before": {
+    "session_id": "grade-c4dd1c",
+    "chat_replies": 3,
+    "instance": "f23eb29c",
+    "store": "memory",
+    "history_status": 200,
+    "message_count": 6
+  },
+  "sample": {
+    "question": "love and death",
+    "reply": " be time wido the face of your havelly:\nNor him apper in that and execution swor",
+    "retrieved": [
+      45,
+      26,
+      33
+    ]
+  },
+  "after": {
+    "instance": "361b0c2a",
+    "history_status": 404,
+    "message_count": 0
+  }
+}
