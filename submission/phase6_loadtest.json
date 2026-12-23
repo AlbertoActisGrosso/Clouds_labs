@@ -1,0 +1,39 @@
+{
+  "url": "https://chat-tf-ifow2lpyfa-uc.a.run.app",
+  "service": "chat-tf",
+  "project": "myproject1-511508",
+  "clients": 6,
+  "seconds": 420,
+  "window": {
+    "start": "2026-12-23T19:31:49.186056+00:00",
+    "end": "2026-12-23T19:39:14.214661+00:00"
+  },
+  "requests": 716,
+  "errors": 0,
+  "error_rate": 0.0,
+  "throughput_rps": 1.6,
+  "latency_ms": {
+    "p50": 169.2,
+    "p95": 36816.7,
+    "p99": 62358.3,
+    "max": 102793.6
+  },
+  "by_endpoint": {
+    "health": {
+      "n": 340,
+      "p50_ms": 127.2,
+      "p99_ms": 30250.1
+    },
+    "history": {
+      "n": 343,
+      "p50_ms": 198.6,
+      "p99_ms": 32084.1
+    },
+    "chat": {
+      "n": 33,
+      "p50_ms": 44579.4,
+      "p99_ms": 102793.6
+    }
+  },
+  "max_instances": 5
+}

@@ -26,11 +26,15 @@ resource "google_monitoring_alert_policy" "chat_5xx" {
       #       cloud_run_revision, filtered to resource.labels.service_name = var.service_name
       #       and metric.labels.response_code_class = "5xx"; ALIGN_RATE over 60s, fire when
       #       the rate is COMPARISON_GT 0.1 for a duration of "60s".
-      #   filter          = "..."
-      #   comparison      = "COMPARISON_GT"
-      #   threshold_value = 0.1
-      #   duration        = "60s"
-      #   aggregations { alignment_period = "60s"  per_series_aligner = "ALIGN_RATE" }
+      filter          = "resource.type = \"cloud_run_revision\" AND resource.labels.service_name = \"${var.service_name}\" AND metric.type = \"run.googleapis.com/request_count\" AND metric.labels.response_code_class = \"5xx\""
+      comparison      = "COMPARISON_GT"
+      threshold_value = 0.1
+      duration        = "60s"
+      aggregations {
+        alignment_period   = "60s"
+        per_series_aligner = "ALIGN_RATE"
+      }
+
       trigger {
         count = 1
       }
@@ -61,8 +65,9 @@ resource "google_logging_project_sink" "requests_to_bq" {
   #       var.service_name, and log_name projects/<project>/logs/run.googleapis.com%2Frequests
   #       (the request log only). Set unique_writer_identity = true so the sink gets its own
   #       service account — the binding below grants it write access to the dataset.
-  #   filter                 = "..."
-  #   unique_writer_identity = true
+  filter                 = "resource.type = \"cloud_run_revision\" AND resource.labels.service_name = \"${var.service_name}\" AND log_name = \"projects/${var.project}/logs/run.googleapis.com%2Frequests\""
+  unique_writer_identity = true
+
 
   bigquery_options {
     use_partitioned_tables = true
