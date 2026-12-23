@@ -27,7 +27,7 @@ Numbers only.
 | Load test: p50 latency, ms (`loadtest.latency_ms.p50`) | <!--answer:load_p50_ms-->169.2<!--/answer--> |
 | Load test: p99 latency, ms (`loadtest.latency_ms.p99`) | <!--answer:load_p99_ms-->62358.3<!--/answer--> |
 | Peak Cloud Run instances during the test (`loadtest.max_instances`) | <!--answer:load_max_instances-->5<!--/answer--> |
-| Resources left in state after destroy (`destroyed.resources_remaining`) | <!--answer:tf_remaining-->TODO<!--/answer--> |
+| Resources left in state after destroy (`destroyed.resources_remaining`) | <!--answer:tf_remaining-->0<!--/answer--> |
 
 ---
 
